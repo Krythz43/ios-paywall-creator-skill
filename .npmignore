@@ -1,0 +1,41 @@
+# Development files
+.git
+.github
+.DS_Store
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# IDE files
+.vscode
+.idea
+*.swp
+*.swo
+
+# Test files
+test/
+tests/
+*.test.js
+*.spec.js
+
+# Asset source files (keep only .gitkeep)
+assets/*
+!assets/.gitkeep
+
+# Evaluation files (keep structure but not content)
+evals/*
+!evals/.gitkeep
+
+# Documentation not needed in package
+CONTRIBUTING.md
+
+# Build artifacts
+dist/
+build/
+coverage/
+
+# Package manager files
+package-lock.json
+yarn.lock
+pnpm-lock.yaml

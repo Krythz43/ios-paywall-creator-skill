@@ -1,0 +1,50 @@
+{
+  "name": "ios-paywall-creator",
+  "version": "1.0.0",
+  "description": "Create production-grade iOS paywalls with StoreKit 2 integration - A Claude Code skill for generating native Swift paywall implementations",
+  "keywords": [
+    "ios",
+    "paywall",
+    "storekit",
+    "subscriptions",
+    "iap",
+    "in-app-purchase",
+    "claude-skill",
+    "agent-skill",
+    "swiftui",
+    "monetization",
+    "swift",
+    "storekit2",
+    "app-store",
+    "revenue"
+  ],
+  "author": "Nagaraj G",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/krythz43/ios-paywall-creator-skill.git"
+  },
+  "homepage": "https://github.com/krythz43/ios-paywall-creator-skill#readme",
+  "bugs": {
+    "url": "https://github.com/krythz43/ios-paywall-creator-skill/issues"
+  },
+  "bin": {
+    "ios-paywall-creator": "./bin/install.js"
+  },
+  "files": [
+    "SKILL.md",
+    "README.md",
+    "QUICKSTART.md",
+    "references/",
+    "examples/",
+    "bin/"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "postinstall": "node bin/postinstall.js || true",
+    "test": "echo \"No tests yet\" && exit 0",
+    "prepublishOnly": "npm pack --dry-run"
+  }
+}

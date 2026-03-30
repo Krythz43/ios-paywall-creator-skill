@@ -4,6 +4,7 @@
 
 Transform your iOS app monetization from zero to production-ready in minutes. This skill guides you through the complete process—from App Store Connect setup to beautiful, functional paywall UI—with no placeholders or manual configuration needed.
 
+[![npm version](https://img.shields.io/npm/v/ios-paywall-creator.svg)](https://www.npmjs.com/package/ios-paywall-creator)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 ## 🎯 What This Skill Does
@@ -22,21 +23,27 @@ The iOS Paywall Creator is an interactive guide that walks you through:
 
 ### Installation
 
-**Option 1: Clone to Claude Skills Directory**
+**Option 1: Quick Install with npx (Recommended)**
 ```bash
-git clone https://github.com/yourusername/ios-paywall-creator.git ~/.claude/skills/ios-paywall-creator
+npx ios-paywall-creator
 ```
 
-**Option 2: Download and Extract**
-1. Download the [latest release](https://github.com/yourusername/ios-paywall-creator/releases)
-2. Extract to `~/.claude/skills/ios-paywall-creator/`
-
-**Option 3: Manual Installation**
+**Option 2: Install from GitHub**
 ```bash
-mkdir -p ~/.claude/skills/ios-paywall-creator
-cd ~/.claude/skills/ios-paywall-creator
-# Copy SKILL.md and references/ folder here
+npx github:krythz43/ios-paywall-creator-skill
 ```
+
+**Option 3: Global Installation**
+```bash
+npm install -g ios-paywall-creator
+```
+
+**Option 4: Manual Git Clone**
+```bash
+git clone https://github.com/krythz43/ios-paywall-creator-skill.git ~/.claude/skills/ios-paywall-creator
+```
+
+That's it! The skill will be installed to `~/.claude/skills/ios-paywall-creator` automatically.
 
 ### Prerequisites
 
@@ -213,7 +220,7 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 ## 💬 Support
 
-- Open an issue on [GitHub](https://github.com/yourusername/ios-paywall-creator/issues)
+- Open an issue on [GitHub](https://github.com/krythz43/ios-paywall-creator-skill/issues)
 - Check existing issues for solutions
 - Share your experience and help others
 
