@@ -22,25 +22,80 @@ The skill follows a structured process:
 4. **Design Phase** - Gather inspiration and define the paywall aesthetic
 5. **Implementation** - Generate production-ready Swift code
 
+## Using Interactive Questions
+
+Throughout this workflow, you'll use the `AskUserQuestion` tool to gather user preferences. This provides a native MCQ (multiple-choice question) interface that's much better than text-based questions.
+
+**When you see instructions like this:**
+```
+question: "Which subscription durations do you want to offer?"
+header: "Durations"
+multiSelect: false
+options:
+  - label: "All Three: Weekly, Monthly & Yearly (Recommended)"
+    description: "Maximum flexibility..."
+```
+
+**You should call the AskUserQuestion tool like this:**
+```
+AskUserQuestion with:
+- questions: [
+    {
+      question: "Which subscription durations do you want to offer?",
+      header: "Durations",
+      multiSelect: false,
+      options: [
+        {
+          label: "All Three: Weekly, Monthly & Yearly (Recommended)",
+          description: "Maximum flexibility - users choose based on commitment level..."
+        },
+        ...
+      ]
+    }
+  ]
+```
+
+This creates a clean, interactive interface where users can click their choice instead of typing responses. Always use this pattern when you see question blocks in the instructions below.
+
 ## Step 1: Discovery & Product Planning
 
 Start by understanding what the user needs to monetize.
 
-### Ask the User:
+### Gather Core Information:
 
-1. **What type of products do you need?**
-   - Auto-renewing subscriptions (ongoing access)
-   - Consumable IAP (credits, tokens that get used up)
-   - Non-consumable IAP (one-time purchases like "unlock premium forever")
+Use the `AskUserQuestion` tool to collect essential information:
 
-2. **Where should the paywall appear in your app?**
-   - First launch (soft introduction)
-   - Hard paywall (blocking access to features)
-   - Specific feature gates (e.g., "unlock AI features")
-   - Settings/upgrade section
-   - Multiple locations
+1. **Product Type** - Use AskUserQuestion:
+   ```
+   question: "What type of in-app products do you want to offer?"
+   header: "Product Type"
+   multiSelect: false
+   options:
+     - label: "Auto-renewing Subscriptions (Recommended)"
+       description: "Recurring revenue model - users get ongoing access and are charged weekly/monthly/yearly. Best for content apps, productivity tools, and services. Highest lifetime value."
+     - label: "Consumable IAP"
+       description: "One-time purchases that get used up - like credits, tokens, or coins. Users can buy repeatedly. Good for games or apps with consumable resources."
+     - label: "Non-consumable IAP"
+       description: "One-time purchases that unlock features forever - like 'Remove Ads' or 'Unlock Premium'. Users buy once and own forever."
+   ```
 
-3. **What features are locked behind the paywall?**
+2. **Paywall Location** - Use AskUserQuestion:
+   ```
+   question: "Where should the paywall appear in your app?"
+   header: "Placement"
+   multiSelect: true
+   options:
+     - label: "First Launch (Recommended)"
+       description: "Show paywall on first app open as a soft introduction. Good for establishing value early without being pushy."
+     - label: "Hard Paywall / Feature Gate"
+       description: "Block access to specific features until user subscribes. Most effective for converting users who see clear value."
+     - label: "Settings / Upgrade Section"
+       description: "User-initiated from a settings menu or upgrade button. Low pressure, but requires users to discover it."
+     - label: "After Trial Period"
+       description: "Show paywall after users have used the app for a few days/launches. Captures users who've experienced value."
+   ```
+
+3. **Ask as plain text:** "What features are locked behind the paywall?"
    Understanding this helps contextualize the value proposition in the UI.
 
 ## Step 2: Subscription/IAP Planning
@@ -49,33 +104,64 @@ Based on their product type choice, guide them through planning:
 
 ### For Auto-Renewing Subscriptions:
 
-Ask the user to plan their subscription tiers:
+**Subscription Durations** - Use AskUserQuestion:
+```
+question: "Which subscription durations do you want to offer?"
+header: "Durations"
+multiSelect: false
+options:
+  - label: "All Three: Weekly, Monthly & Yearly (Recommended)"
+    description: "Maximum flexibility - users choose based on commitment level. Weekly for trial, Monthly most popular, Yearly for highest LTV. Covers all user preferences."
+  - label: "Monthly & Yearly Only"
+    description: "Most common setup - balances simplicity with choice. Monthly for casual users, Yearly for committed users. Skip weekly to reduce options."
+  - label: "Monthly Only"
+    description: "Simplest option - one price point to manage. Good for starting out, but limits revenue optimization opportunities."
+  - label: "Custom Combination"
+    description: "Choose your own mix - like Weekly + Yearly or just Yearly. Tell me which durations you want."
+```
 
-**Recommended structure:**
-- Weekly (for apps with high engagement)
-- Monthly (most popular)
-- Yearly (best value, highest revenue per user)
-
-For each tier, they'll need to decide:
+For each tier they've selected, they'll need to decide:
 - **Display Name** (e.g., "Premium Weekly", "Pro Monthly")
 - **Price** (you'll guide them through App Store Connect pricing)
 - **Product ID** (e.g., `com.yourapp.premium.weekly`)
 - **Duration** (7 days, 1 month, 1 year)
 
-**Free Trials & Introductory Offers:** Ask if they want to offer a free trial or discounted introductory period:
-- **Free Trial** - Users get X days/weeks/months free before first charge (e.g., "7-day free trial")
-- **Introductory Price** - Discounted price for first period (e.g., "$0.99 for first month, then $9.99")
-- **Pay Up Front** - Reduced price for multiple periods paid upfront
+**Free Trials & Introductory Offers** - Use AskUserQuestion:
+```
+question: "Do you want to offer a free trial or introductory offer?"
+header: "Trial Offer"
+multiSelect: false
+options:
+  - label: "Free Trial (Recommended)"
+    description: "Users get X days free before first charge (e.g., '7-day free trial', '3-day free trial'). Best for conversion - lets users experience value risk-free. Industry standard."
+  - label: "Introductory Price"
+    description: "Discounted price for first billing period (e.g., '$0.99 for first month, then $9.99'). Good alternative if you want some upfront revenue."
+  - label: "Pay Up Front Discount"
+    description: "Reduced price for multiple periods paid upfront (e.g., '3 months for $19.99, then $9.99/month'). Less common but good for cash flow."
+  - label: "No Trial or Offer"
+    description: "Standard pricing from day one. Use if your value is immediately clear or you have other onboarding strategies."
+```
 
-**Common trial structures:**
-- 7-day free trial (most popular for weekly/monthly)
-- 3-day free trial (common for weekly subscriptions)
-- 14-day free trial (for monthly/yearly)
-- 1 month free trial (for yearly subscriptions)
+**If they select a trial option**, follow up by asking:
+- For **Free Trial**: "How long should the free trial be?" (Common: 3 days, 7 days, 14 days, 1 month)
+- For **Introductory Price**: "What should the intro price be and for how long?" (e.g., "$0.99 for first month")
+- For **Pay Up Front**: "What's the discounted price and duration?" (e.g., "$19.99 for 3 months")
 
 **Important:** Trials apply to new subscribers only. Users who've already had a trial won't see the offer again.
 
-**Multiple subscription groups:** Ask if they need multiple tiers (e.g., Basic vs. Premium vs. Ultimate). Each group needs a separate subscription group in App Store Connect.
+**Multiple Subscription Tiers** - Use AskUserQuestion:
+```
+question: "Do you need multiple subscription tiers with different feature sets?"
+header: "Tier Structure"
+multiSelect: false
+options:
+  - label: "Single Tier"
+    description: "One 'Premium' or 'Pro' subscription that unlocks everything. Simplest to manage and explain. Recommended for most apps."
+  - label: "Multiple Tiers (Basic/Premium/Ultimate)"
+    description: "Different tiers with different features (e.g., Basic gets X, Premium gets X+Y, Ultimate gets everything). More complex but can capture more user segments."
+```
+
+If they choose multiple tiers, ask them to describe what features each tier includes. Each tier needs a separate subscription group in App Store Connect.
 
 ### For Consumable IAP:
 
@@ -207,11 +293,21 @@ Now that products are configured, design the paywall UI.
 
 ### Gather Inspiration:
 
-Ask the user: **"Do you have a design inspiration for the paywall? This could be:**
-- **An image** of a paywall you like (screenshot from another app)
-- **A description** of the style you want
-- **App examples** ("make it like Duolingo's paywall")
-- **Let me generate options** (you'll create theme choices)"
+Use AskUserQuestion to determine the design approach:
+```
+question: "How would you like to define the paywall design?"
+header: "Design Input"
+multiSelect: false
+options:
+  - label: "I'll Provide a Screenshot (Recommended)"
+    description: "Upload an image of a paywall you like from another app. I'll analyze the colors, layout, typography, and recreate that style for your app."
+  - label: "Describe the Style I Want"
+    description: "Tell me your vision in words (e.g., 'modern and minimal', 'bold with gradients', 'warm and friendly'). I'll design based on your description."
+  - label: "Show Me Design Options"
+    description: "I'll generate 2-3 distinct theme options (Modern Minimalist, Warm & Friendly, Bold & Premium) and you can choose your favorite."
+  - label: "Copy a Specific App's Style"
+    description: "Name an app whose paywall you like (e.g., 'Duolingo', 'Notion', 'Calm') and I'll research and recreate that aesthetic."
+```
 
 ### If they provide an image:
 
@@ -237,9 +333,9 @@ Extract the aesthetic direction and confirm:
 
 ### If they want options:
 
-Use principles from design best practices to generate 2-3 distinct themes and show them side-by-side.
+Generate 2-3 distinct themes and present them to the user. Then use AskUserQuestion to let them choose:
 
-**Example themes to offer:**
+**Example themes to generate:**
 
 **Option 1: Modern Minimalist**
 - Colors: Deep navy (#1a1f36) with electric blue accent (#00d4ff)
@@ -261,7 +357,19 @@ Use principles from design best practices to generate 2-3 distinct themes and sh
 - Strong typography
 - Luxury feel
 
-Present these with color swatches displayed side-by-side for easy comparison.
+After presenting the theme descriptions with color swatches, use AskUserQuestion:
+```
+question: "Which design theme do you prefer for your paywall?"
+header: "Theme Choice"
+multiSelect: false
+options:
+  - label: "Modern Minimalist"
+    description: "Deep navy with electric blue accent. Clean, professional, generous spacing. Card-based layout with subtle shadows."
+  - label: "Warm & Friendly"
+    description: "Soft peach background with coral accent. Rounded corners, playful feel, gentle gradients. Approachable and inviting."
+  - label: "Bold & Premium"
+    description: "Purple-indigo gradient with gold accents. Dramatic shadows, strong typography. Conveys luxury and exclusivity."
+```
 
 ### Confirm Before Coding:
 
